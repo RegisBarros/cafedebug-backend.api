@@ -22,7 +22,6 @@
   - `src/cafedebug-backend.domain`: entities, domain errors, repository interfaces, shared primitives.
   - `src/cafedebug-backend.infrastructure`: EF Core/MySQL persistence, repositories, storage, security, external integrations.
   - `tests/cafedebug.backend.api.test`: xUnit test suite mirroring source areas with shared helpers/setups/verifications.
-- Keep business rules out of controllers. Controllers should delegate to application services, and domain logic should stay in Domain/Application layers.
 
 ## Key entry points and reference files
 - `src/cafedebug-backend.api/Program.cs`
@@ -52,6 +51,10 @@
 ## Implementation patterns to follow
 - Use traditional controllers; do not introduce Minimal APIs.
 - Keep controllers thin and application-focused: receive HTTP input, call an application service, return the result.
+- Return domain `Result` / `Result<T>` from application services; rely on the global action filter (`AfterHandlerActionFilterAttribute`) to automatically transform failures and values into standard HTTP / ProblemDetails responses.
+- For admin endpoints, require the `[Authorize]` attribute on protected actions and delegate business logic to the corresponding application service contract.
+- Define input validation rules using FluentValidation `AbstractValidator<T>` implementations in `cafedebug.backend.application`.
+- Use explicit static extension methods in `MappingConfig.cs` (or feature-level mapping extensions) for entity-to-DTO conversions; avoid third-party mapping libraries.
 - Prefer `record` types for request/response DTOs.
 - Use async I/O and suffix asynchronous methods with `Async`.
 - Follow existing C# conventions: 4-space indentation, PascalCase for types/members, camelCase for locals/parameters, `I`-prefixed interfaces.

@@ -78,3 +78,5 @@ launchSettings.json
 .env
 docker-compose.local.yml
 .junie
+.claude/*
+.agents/*

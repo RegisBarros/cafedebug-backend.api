@@ -63,4 +63,10 @@ Global
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {EFD7D8E8-3696-4364-9B9A-14808639B620}
 	EndGlobalSection
+	GlobalSection(RiderSharedRunConfigurations) = postSolution
+		File = ..\..\..\go\pkg\mod\github.com\!antonboom\testifylint@v1.6.4\.run\Run analyzer tests.run.xml
+		File = ..\..\..\go\pkg\mod\github.com\!antonboom\testifylint@v1.6.4\.run\Generate analyzer tests.run.xml
+		File = ..\..\..\Developer\dotnet-projects\Samples\IdentityServer\v6\BFF\ReactBffSample\.run\Start all.run.xml
+		File = ..\..\..\Developer\dotnet-projects\Samples\IdentityServer\v6\BFF\AngularBffSample\.run\Start all.run.xml
+	EndGlobalSection
 EndGlobal
