@@ -2,9 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+    branches: [ validation/t15-902b5a0-ci ]
 
 permissions:
   contents: read
@@ -19,8 +17,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Checkout code
+      - name: Checkout exact T15 backend candidate
         uses: actions/checkout@v4
+        with:
+          ref: 902b5a0f414c29baadf3d7436e384b95acaf7718
+
+      - name: Verify candidate SHA and tree
+        run: |
+          git log -1 --format='commit=%H tree=%T'
+          test "$(git rev-parse HEAD)" = 902b5a0f414c29baadf3d7436e384b95acaf7718
+          test "$(git rev-parse 'HEAD^{tree}')" = 088ad0aa3e494699584f932bf939f719a8587632
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
